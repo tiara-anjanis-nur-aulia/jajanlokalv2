@@ -237,6 +237,237 @@
         </div>
 
       </div>
+
+      <!-- COMPLAINT FORM SECTION -->
+      <section id="komplain-produk" class="mt-14 lg:mt-20 pt-12 border-t border-gray-200/80">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+
+          <!-- Left Column: Formulir Komplain & Layanan Pelanggan -->
+          <div class="lg:col-span-7 bg-white p-6 sm:p-8 rounded-2xl border border-gray-200 shadow-sm">
+            <div class="pb-5 mb-6 border-b border-gray-200/80">
+              <h2 class="text-2xl sm:text-[26px] font-bold text-gray-900 mb-1.5">
+                Formulir Komplain &amp; Layanan Pelanggan
+              </h2>
+              <p class="text-gray-600 text-sm leading-relaxed mb-3.5">
+                Setiap laporan tercatat dengan nomor tiket resmi &amp; langsung ditinjau pengelola dapur.
+              </p>
+              <span class="inline-flex items-center px-3 py-1 rounded-lg bg-orange-50 border border-orange-200 text-[11px] font-bold uppercase tracking-wider text-brand-orange">
+                Garansi Respon 1&times;24 Jam
+              </span>
+            </div>
+
+            <form id="complaintForm" class="space-y-6" novalidate>
+              <!-- Pilih Topik Layanan -->
+              <div>
+                <label class="block text-xs font-bold text-gray-700 mb-2">Pilih Topik Layanan</label>
+                <div id="topicTabs" class="grid grid-cols-2 sm:grid-cols-4 gap-1.5 p-1.5 rounded-xl bg-stone-100/90 border border-stone-200/70">
+                  <button type="button" data-topic="Komplain Produk" class="topic-tab-btn px-3 py-2 rounded-lg text-xs font-bold bg-white text-brand-orange shadow-sm transition-all">
+                    Komplain Produk
+                  </button>
+                  <button type="button" data-topic="Tanya Menu" class="topic-tab-btn px-3 py-2 rounded-lg text-xs font-semibold text-gray-600 hover:text-gray-900 transition-all">
+                    Tanya Menu
+                  </button>
+                  <button type="button" data-topic="Saran Layanan" class="topic-tab-btn px-3 py-2 rounded-lg text-xs font-semibold text-gray-600 hover:text-gray-900 transition-all">
+                    Saran Layanan
+                  </button>
+                  <button type="button" data-topic="Snack Box Acara" class="topic-tab-btn px-3 py-2 rounded-lg text-xs font-semibold text-gray-600 hover:text-gray-900 transition-all">
+                    Snack Box Acara
+                  </button>
+                </div>
+              </div>
+
+              <!-- 1. Pilih Produk yang Ingin Dikomplain -->
+              <div class="rounded-2xl border border-stone-200 bg-stone-50/40 p-4 sm:p-5 space-y-3.5">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                  <div class="flex items-center gap-2 text-xs sm:text-sm font-bold text-gray-900">
+                    <span class="w-5 h-5 rounded-md bg-orange-100 text-brand-orange flex items-center justify-center shrink-0">
+                      <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"/></svg>
+                    </span>
+                    <span>1. Klik Produk yang Ingin Dikomplain (Bisa Pilih Lebih dari Satu)</span>
+                  </div>
+                  <button type="button" id="clearSelectedProductsBtn" class="text-xs font-semibold text-gray-400 hover:text-brand-orange transition-colors disabled:opacity-50" disabled>
+                    Hapus Pilihan (0)
+                  </button>
+                </div>
+
+                <!-- Filter Kategori Produk -->
+                <div id="complaintCategoryFilters" class="flex flex-wrap gap-2">
+                  <button type="button" data-cat="all" class="cmp-cat-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-stone-900 text-white transition-all">Semua Menu</button>
+                  <button type="button" data-cat="sosis-solo" class="cmp-cat-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-white text-gray-700 border border-gray-200 hover:border-gray-300 transition-all">Sosis Solo</button>
+                  <button type="button" data-cat="risol" class="cmp-cat-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-white text-gray-700 border border-gray-200 hover:border-gray-300 transition-all">Aneka Risol</button>
+                  <button type="button" data-cat="kue-basah" class="cmp-cat-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-white text-gray-700 border border-gray-200 hover:border-gray-300 transition-all">Kue Tradisional</button>
+                  <button type="button" data-cat="snack-box" class="cmp-cat-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-white text-gray-700 border border-gray-200 hover:border-gray-300 transition-all">Paket Snack Box</button>
+                  <button type="button" data-cat="frozen" class="cmp-cat-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-white text-gray-700 border border-gray-200 hover:border-gray-300 transition-all">Frozen Food</button>
+                </div>
+
+                <!-- Scrollable Product Cards Grid -->
+                <div id="complaintProductGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 max-h-64 overflow-y-auto pr-1">
+                  <!-- Rendered dynamically via JS -->
+                </div>
+
+                <!-- Selected Products Summary Tags -->
+                <div class="pt-2 border-t border-stone-200/80 flex flex-wrap items-center gap-2 text-xs">
+                  <span id="selectedProductsCountLabel" class="font-semibold text-emerald-700">Produk dipilih (0):</span>
+                  <div id="selectedProductsTags" class="flex flex-wrap items-center gap-1.5">
+                    <span class="text-gray-400 italic">Belum ada produk dipilih</span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- 2. Pilih Bagian Keluhan -->
+              <div class="space-y-2.5">
+                <label class="block text-xs sm:text-sm font-bold text-gray-900">
+                  2. Pilih Bagian Keluhan (Produk, Pelayanan &amp; Lainnya)
+                </label>
+                <div id="complaintPartButtons" class="flex flex-wrap gap-2">
+                  <button type="button" data-part="Admin & Pelayanan" data-desc="Respon chat, keramahan admin, kejelasan informasi pemesanan, dan ketepatan konfirmasi." class="cmp-part-btn px-3.5 py-2 rounded-xl text-xs font-semibold bg-white text-gray-700 border border-gray-200 hover:border-brand-orange/60 transition-all">
+                    Admin &amp; Pelayanan
+                  </button>
+                  <button type="button" data-part="Kualitas Kudapan" data-desc="Kelayakan konsumsi, rasa, kematangan, kesegaran bahan, dan tekstur kudapan." class="cmp-part-btn px-3.5 py-2 rounded-xl text-xs font-bold bg-orange-50/70 text-brand-orange border-2 border-brand-orange transition-all">
+                    Kualitas Kudapan
+                  </button>
+                  <button type="button" data-part="Pesanan & Pengiriman" data-desc="Kelengkapan jumlah item, ketepatan waktu kirim, dan kesesuaian varian pesanan." class="cmp-part-btn px-3.5 py-2 rounded-xl text-xs font-semibold bg-white text-gray-700 border border-gray-200 hover:border-brand-orange/60 transition-all">
+                    Pesanan &amp; Pengiriman
+                  </button>
+                  <button type="button" data-part="Kemasan & Kebersihan" data-desc="Kerapian dus/kemasan, kondisi segel vakum frozen food, serta kebersihan penyajian." class="cmp-part-btn px-3.5 py-2 rounded-xl text-xs font-semibold bg-white text-gray-700 border border-gray-200 hover:border-brand-orange/60 transition-all">
+                    Kemasan &amp; Kebersihan
+                  </button>
+                </div>
+                <p id="complaintPartDesc" class="text-xs text-gray-600 leading-relaxed">
+                  <strong class="text-gray-900">Kualitas Kudapan:</strong> Kelayakan konsumsi, rasa, kematangan, kesegaran bahan, dan tekstur kudapan.
+                </p>
+              </div>
+
+              <!-- Data Pelapor & Detail Keluhan -->
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2 border-t border-gray-100">
+                <div>
+                  <label for="complainNama" class="block text-xs font-bold text-gray-700 uppercase tracking-wider mb-1.5">Nama Lengkap *</label>
+                  <input type="text" id="complainNama" required placeholder="Contoh: Ibu Rahmawati" class="w-full px-4 py-2.5 rounded-xl border border-gray-300 focus:outline-none focus:ring-2 focus:ring-brand-orange focus:border-brand-orange text-sm">
+                </div>
+                <div>
+                  <label for="complainPhone" class="block text-xs font-bold text-gray-700 uppercase tracking-wider mb-1.5">No. WhatsApp / HP *</label>
+                  <input type="tel" id="complainPhone" required placeholder="Contoh: 081234567890" class="w-full px-4 py-2.5 rounded-xl border border-gray-300 focus:outline-none focus:ring-2 focus:ring-brand-orange focus:border-brand-orange text-sm">
+                </div>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                  <label for="complainTanggal" class="block text-xs font-bold text-gray-700 uppercase tracking-wider mb-1.5">Tanggal Terima Pesanan *</label>
+                  <input type="date" id="complainTanggal" required class="w-full px-4 py-2.5 rounded-xl border border-gray-300 focus:outline-none focus:ring-2 focus:ring-brand-orange focus:border-brand-orange text-sm">
+                </div>
+                <div>
+                  <label for="complainSolusi" class="block text-xs font-bold text-gray-700 uppercase tracking-wider mb-1.5">Solusi yang Diharapkan</label>
+                  <select id="complainSolusi" class="w-full px-4 py-2.5 rounded-xl border border-gray-300 focus:outline-none focus:ring-2 focus:ring-brand-orange focus:border-brand-orange text-sm bg-white">
+                    <option value="Penggantian Produk Baru">Penggantian Produk Baru</option>
+                    <option value="Pengembalian Dana (Refund)">Pengembalian Dana (Refund)</option>
+                    <option value="Diskusi dengan Admin">Diskusi dengan Admin</option>
+                  </select>
+                </div>
+              </div>
+
+              <div>
+                <label for="complainDetail" class="block text-xs font-bold text-gray-700 uppercase tracking-wider mb-1.5">Detail Keluhan / Pesan *</label>
+                <textarea id="complainDetail" rows="3" required placeholder="Jelaskan kondisi produk atau kendala yang Anda alami, jumlah item terdampak, serta catatan tambahan..." class="w-full px-4 py-2.5 rounded-xl border border-gray-300 focus:outline-none focus:ring-2 focus:ring-brand-orange focus:border-brand-orange text-sm"></textarea>
+              </div>
+
+              <p id="complainFormError" class="hidden text-xs text-red-600 font-medium bg-red-50 border border-red-200 rounded-xl px-4 py-3"></p>
+
+              <button type="submit" class="w-full inline-flex items-center justify-center gap-2 py-3.5 px-6 rounded-xl bg-brand-orange text-white font-bold hover:bg-brand-orangeHover shadow-md transition-all text-base">
+                <span>Kirim Laporan &amp; Lanjutkan ke WhatsApp</span>
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/>
+                </svg>
+              </button>
+            </form>
+
+            <!-- Complaint Submission Summary / Confirmation -->
+            <div id="complaintConfirmation" class="hidden space-y-6">
+              <div class="p-5 rounded-2xl bg-emerald-50 border border-emerald-200 flex items-start gap-4">
+                <div class="w-10 h-10 rounded-full bg-emerald-500 text-white flex items-center justify-center shrink-0">
+                  <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/>
+                  </svg>
+                </div>
+                <div>
+                  <div class="text-xs font-bold uppercase tracking-wider text-emerald-700 mb-1">Laporan Siap Dikirim</div>
+                  <h3 class="text-lg font-bold text-gray-900">No. Tiket: <span id="confirmTicketId" class="text-brand-orange"></span></h3>
+                  <p class="text-xs sm:text-sm text-gray-600 mt-1">
+                    Rincian laporan Anda telah terformat otomatis. Klik tombol di bawah jika jendela WhatsApp belum terbuka.
+                  </p>
+                </div>
+              </div>
+
+              <div id="confirmDetails" class="bg-gray-50 rounded-xl p-5 border border-gray-200 text-sm space-y-2 text-gray-700"></div>
+
+              <div class="flex flex-col sm:flex-row gap-3 pt-2">
+                <a id="confirmWhatsAppBtn" href="#" target="_blank" rel="noopener noreferrer" class="flex-1 inline-flex items-center justify-center gap-2 py-3.5 px-5 rounded-xl bg-green-600 hover:bg-green-700 text-white font-bold shadow-md transition-all text-sm">
+                  <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24"><path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86.173.086.275.071.376-.044.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.043.073.043.42-.101.825zM12 2C6.477 2 2 6.477 2 12c0 1.891.524 3.66 1.434 5.176L2 22l4.981-1.395A9.957 9.957 0 0012 22c5.523 0 10-4.477 10-10S17.523 2 12 2z"/></svg>
+                  <span>Buka WhatsApp &amp; Kirim Laporan</span>
+                </a>
+                <button type="button" id="newComplaintBtn" class="py-3.5 px-5 rounded-xl bg-gray-100 hover:bg-gray-200 text-gray-700 font-semibold transition-all text-sm">
+                  Buat Laporan Baru
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Column: Panduan Komplain & Garansi -->
+          <div class="lg:col-span-5 space-y-6">
+            <div class="bg-white p-8 rounded-2xl border border-gray-200 shadow-sm space-y-6">
+              <h3 class="text-xl font-bold text-gray-900 pb-3 border-b border-gray-100">
+                Garansi Kualitas Jajan Lokal
+              </h3>
+              <p class="text-sm text-gray-600 leading-relaxed">
+                Kepuasan dan keamanan pangan pelanggan adalah prioritas kami. Jika produk yang diterima tidak sesuai pesanan, rusak saat pengiriman, atau mengalami penurunan kualitas, kami memberikan <strong>garansi penggantian atau pengembalian dana</strong>.
+              </p>
+
+              <div class="space-y-4">
+                <div class="flex items-start gap-3.5">
+                  <div class="w-8 h-8 rounded-full bg-orange-100 text-brand-orange font-bold text-sm flex items-center justify-center shrink-0">1</div>
+                  <div>
+                    <div class="text-sm font-bold text-gray-900">Laporkan Maks. 1x24 Jam</div>
+                    <p class="text-xs text-gray-500 mt-0.5 leading-relaxed">Segera ajukan laporan sejak pesanan diterima agar kendala dapat segera ditindaklanjuti.</p>
+                  </div>
+                </div>
+                <div class="flex items-start gap-3.5">
+                  <div class="w-8 h-8 rounded-full bg-orange-100 text-brand-orange font-bold text-sm flex items-center justify-center shrink-0">2</div>
+                  <div>
+                    <div class="text-sm font-bold text-gray-900">Pilih Produk &amp; Bagian Keluhan</div>
+                    <p class="text-xs text-gray-500 mt-0.5 leading-relaxed">Tandai satu atau beberapa menu yang bermasalah beserta kategori keluhannya agar tim dapur cepat mengecek.</p>
+                  </div>
+                </div>
+                <div class="flex items-start gap-3.5">
+                  <div class="w-8 h-8 rounded-full bg-orange-100 text-brand-orange font-bold text-sm flex items-center justify-center shrink-0">3</div>
+                  <div>
+                    <div class="text-sm font-bold text-gray-900">Solusi Cepat Admin</div>
+                    <p class="text-xs text-gray-500 mt-0.5 leading-relaxed">Tim kami akan merespons dengan nomor tiket resmi dalam 1&ndash;2 jam pada jam operasional (10.00 &ndash; 17.00 WIB).</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="bg-brand-softBg p-6 sm:p-8 rounded-2xl border border-sky-100 space-y-3">
+              <div class="inline-block text-xs uppercase font-bold text-brand-orange tracking-wider">Panduan Pengisian</div>
+              <h4 class="text-base font-bold text-gray-900">Agar Laporan Lebih Cepat Diproses</h4>
+              <ul class="space-y-2 text-xs sm:text-sm text-gray-600 leading-relaxed">
+                <li class="flex items-start gap-2">
+                  <span class="text-brand-orange font-bold">•</span>
+                  <span>Pilih topik layanan yang sesuai agar laporan langsung diteruskan ke bagian terkait.</span>
+                </li>
+                <li class="flex items-start gap-2">
+                  <span class="text-brand-orange font-bold">•</span>
+                  <span>Centang seluruh produk yang terdampak jika kendala terjadi pada lebih dari satu item.</span>
+                </li>
+                <li class="flex items-start gap-2">
+                  <span class="text-brand-orange font-bold">•</span>
+                  <span>Tuliskan jumlah item yang bermasalah dan perkiraan jam penerimaan pesanan pada kolom detail.</span>
+                </li>
+              </ul>
+            </div>
+          </div>
+
+        </div>
+      </section>
     </div>
   </main>
 
@@ -295,6 +526,257 @@
 
       window.open(`https://wa.me/6287805459144?text=${text}`, '_blank');
     });
+
+    // Complaint & Customer Service Form Logic
+    (function initComplaintForm() {
+      const FALLBACK_PRODUCTS = [
+        { id: 'sosis-solo-goreng', nama: 'Sosis Solo Goreng', kategori: 'sosis-solo', hargaDisplay: 'Rp 2.500 / pcs', gambar: 'assets/menu-1.jpg' },
+        { id: 'sosis-solo-basah', nama: 'Sosis Solo Basah (Kukus)', kategori: 'sosis-solo', hargaDisplay: 'Rp 2.500 / pcs', gambar: 'assets/menu-2.jpg' },
+        { id: 'risol-mayo-premium', nama: 'Risol Mayo Premium', kategori: 'risol', hargaDisplay: 'Rp 3.000 / pcs', gambar: 'assets/menu-3.jpg' },
+        { id: 'kue-lumpur-tradisional', nama: 'Kue Lumpur Tradisional', kategori: 'kue-basah', hargaDisplay: 'Rp 3.000 / pcs', gambar: 'assets/kue-lumpur.jpg' },
+        { id: 'klenyem-misro-lumer', nama: 'Klenyem / Misro Lumer', kategori: 'kue-basah', hargaDisplay: 'Rp 2.500 / pcs', gambar: 'assets/klenyem.jpg' },
+        { id: 'snackbox-acara-hemat', nama: 'Paket Snack Box Acara - Hemat', kategori: 'snack-box', hargaDisplay: 'Rp 9.000 / box', gambar: 'assets/snackbox.jpg' },
+        { id: 'snackbox-acara-premium', nama: 'Paket Snack Box Acara - Lengkap', kategori: 'snack-box', hargaDisplay: 'Rp 12.000 / box', gambar: 'assets/snackbox.jpg' },
+        { id: 'frozen-sosis-solo', nama: 'Sosis Solo Frozen (Isi 10)', kategori: 'frozen', hargaDisplay: 'Rp 24.000 / pack', gambar: 'assets/frozen.jpg' },
+        { id: 'frozen-risol-mayo', nama: 'Risol Mayo Frozen (Isi 10)', kategori: 'frozen', hargaDisplay: 'Rp 28.000 / pack', gambar: 'assets/frozen.jpg' }
+      ];
+
+      const form = document.getElementById('complaintForm');
+      const confirmation = document.getElementById('complaintConfirmation');
+      const formError = document.getElementById('complainFormError');
+      const confirmTicketId = document.getElementById('confirmTicketId');
+      const confirmDetails = document.getElementById('confirmDetails');
+      const confirmWhatsAppBtn = document.getElementById('confirmWhatsAppBtn');
+      const newComplaintBtn = document.getElementById('newComplaintBtn');
+
+      const topicTabs = document.querySelectorAll('.topic-tab-btn');
+      const categoryBtns = document.querySelectorAll('.cmp-cat-btn');
+      const partBtns = document.querySelectorAll('.cmp-part-btn');
+      const partDescEl = document.getElementById('complaintPartDesc');
+      const productGrid = document.getElementById('complaintProductGrid');
+      const clearSelectedBtn = document.getElementById('clearSelectedProductsBtn');
+      const selectedCountLabel = document.getElementById('selectedProductsCountLabel');
+      const selectedTagsContainer = document.getElementById('selectedProductsTags');
+
+      let allProducts = FALLBACK_PRODUCTS;
+      let activeTopic = 'Komplain Produk';
+      let activeCategory = 'all';
+      let activePart = 'Kualitas Kudapan';
+      let selectedProductIds = new Set();
+
+      function escapeHtml(str) {
+        return String(str)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+
+      function renderProducts() {
+        const filtered = activeCategory === 'all'
+          ? allProducts
+          : allProducts.filter((p) => p.kategori === activeCategory);
+
+        productGrid.innerHTML = filtered.map((product) => {
+          const isSelected = selectedProductIds.has(product.id);
+          return `
+            <button type="button" data-product-id="${escapeHtml(product.id)}" class="cmp-product-card w-full text-left flex items-center justify-between gap-2.5 p-2.5 rounded-xl border transition-all ${isSelected ? 'border-brand-orange bg-orange-50/60 shadow-sm' : 'border-gray-200 bg-white hover:border-brand-orange/50'}">
+              <div class="flex items-center gap-2.5 min-w-0">
+                <img src="${escapeHtml(product.gambar)}" alt="${escapeHtml(product.nama)}" class="w-11 h-11 rounded-lg object-cover shrink-0 border border-gray-100">
+                <div class="min-w-0">
+                  <div class="text-xs font-bold text-gray-900 truncate">${escapeHtml(product.nama)}</div>
+                  <div class="text-[11px] font-medium text-gray-500">${escapeHtml(product.hargaDisplay)}</div>
+                </div>
+              </div>
+              <span class="w-5 h-5 rounded-md border flex items-center justify-center shrink-0 transition-colors ${isSelected ? 'bg-brand-orange border-brand-orange text-white' : 'border-gray-300 bg-white'}">
+                ${isSelected ? '<svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7"/></svg>' : ''}
+              </span>
+            </button>
+          `;
+        }).join('');
+
+        productGrid.querySelectorAll('.cmp-product-card').forEach((card) => {
+          card.addEventListener('click', () => {
+            const id = card.getAttribute('data-product-id');
+            if (selectedProductIds.has(id)) {
+              selectedProductIds.delete(id);
+            } else {
+              selectedProductIds.add(id);
+            }
+            renderProducts();
+            renderSelectedSummary();
+          });
+        });
+      }
+
+      function renderSelectedSummary() {
+        const count = selectedProductIds.size;
+        clearSelectedBtn.textContent = `Hapus Pilihan (${count})`;
+        clearSelectedBtn.disabled = count === 0;
+        clearSelectedBtn.classList.toggle('text-red-600', count > 0);
+        clearSelectedBtn.classList.toggle('text-gray-400', count === 0);
+
+        selectedCountLabel.textContent = `Produk dipilih (${count}):`;
+
+        if (count === 0) {
+          selectedTagsContainer.innerHTML = '<span class="text-gray-400 italic">Belum ada produk dipilih</span>';
+          return;
+        }
+
+        const selectedItems = allProducts.filter((p) => selectedProductIds.has(p.id));
+        selectedTagsContainer.innerHTML = selectedItems.map((item) => `
+          <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-white border border-brand-orange/60 text-brand-orange font-semibold text-[11px]">
+            <span>${escapeHtml(item.nama)}</span>
+            <button type="button" data-remove-id="${escapeHtml(item.id)}" aria-label="Hapus ${escapeHtml(item.nama)}" class="hover:text-red-600 font-bold leading-none">&times;</button>
+          </span>
+        `).join('');
+
+        selectedTagsContainer.querySelectorAll('[data-remove-id]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            selectedProductIds.delete(btn.getAttribute('data-remove-id'));
+            renderProducts();
+            renderSelectedSummary();
+          });
+        });
+      }
+
+      // Topic tabs
+      topicTabs.forEach((tab) => {
+        tab.addEventListener('click', () => {
+          activeTopic = tab.getAttribute('data-topic');
+          topicTabs.forEach((t) => {
+            const isActive = t === tab;
+            t.className = isActive
+              ? 'topic-tab-btn px-3 py-2 rounded-lg text-xs font-bold bg-white text-brand-orange shadow-sm transition-all'
+              : 'topic-tab-btn px-3 py-2 rounded-lg text-xs font-semibold text-gray-600 hover:text-gray-900 transition-all';
+          });
+        });
+      });
+
+      // Category filters
+      categoryBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          activeCategory = btn.getAttribute('data-cat');
+          categoryBtns.forEach((b) => {
+            const isActive = b === btn;
+            b.className = isActive
+              ? 'cmp-cat-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-stone-900 text-white transition-all'
+              : 'cmp-cat-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-white text-gray-700 border border-gray-200 hover:border-gray-300 transition-all';
+          });
+          renderProducts();
+        });
+      });
+
+      // Clear selected products
+      clearSelectedBtn.addEventListener('click', () => {
+        selectedProductIds.clear();
+        renderProducts();
+        renderSelectedSummary();
+      });
+
+      // Complaint part buttons
+      partBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          activePart = btn.getAttribute('data-part');
+          const desc = btn.getAttribute('data-desc');
+          partBtns.forEach((b) => {
+            const isActive = b === btn;
+            b.className = isActive
+              ? 'cmp-part-btn px-3.5 py-2 rounded-xl text-xs font-bold bg-orange-50/70 text-brand-orange border-2 border-brand-orange transition-all'
+              : 'cmp-part-btn px-3.5 py-2 rounded-xl text-xs font-semibold bg-white text-gray-700 border border-gray-200 hover:border-brand-orange/60 transition-all';
+          });
+          partDescEl.innerHTML = `<strong class="text-gray-900">${escapeHtml(activePart)}:</strong> ${escapeHtml(desc)}`;
+        });
+      });
+
+      // Load menu.json dynamically if available
+      fetch('data/menu.json')
+        .then((res) => (res.ok ? res.json() : Promise.reject()))
+        .then((data) => {
+          if (Array.isArray(data) && data.length > 0) {
+            allProducts = data;
+            renderProducts();
+          }
+        })
+        .catch(() => {
+          renderProducts();
+        });
+
+      renderProducts();
+      renderSelectedSummary();
+
+      form.addEventListener('submit', (e) => {
+        e.preventDefault();
+        formError.classList.add('hidden');
+
+        const nama = document.getElementById('complainNama').value.trim();
+        const phone = document.getElementById('complainPhone').value.trim();
+        const tanggal = document.getElementById('complainTanggal').value;
+        const solusi = document.getElementById('complainSolusi').value;
+        const detail = document.getElementById('complainDetail').value.trim();
+
+        const selectedNames = allProducts
+          .filter((p) => selectedProductIds.has(p.id))
+          .map((p) => p.nama);
+
+        if (activeTopic === 'Komplain Produk' && selectedNames.length === 0) {
+          formError.textContent = 'Mohon pilih minimal 1 produk yang ingin dikomplain pada langkah 1.';
+          formError.classList.remove('hidden');
+          return;
+        }
+
+        if (!nama || !phone || !tanggal || !detail) {
+          formError.textContent = 'Mohon lengkapi seluruh kolom wajib bertanda bintang (*).';
+          formError.classList.remove('hidden');
+          return;
+        }
+
+        const produkText = selectedNames.length > 0 ? selectedNames.join(', ') : '-';
+        const ticketId = `JL-CMP-${Date.now().toString().slice(-6)}`;
+        const waText =
+          `Halo Jajan Lokal, saya ingin mengirimkan *${encodeURIComponent(activeTopic)}*:%0A%0A` +
+          `*No. Tiket:* ${encodeURIComponent(ticketId)}%0A` +
+          `*Topik Layanan:* ${encodeURIComponent(activeTopic)}%0A` +
+          `*Produk Terkait:* ${encodeURIComponent(produkText)}%0A` +
+          `*Bagian Keluhan:* ${encodeURIComponent(activePart)}%0A` +
+          `*Nama:* ${encodeURIComponent(nama)}%0A` +
+          `*No. WhatsApp:* ${encodeURIComponent(phone)}%0A` +
+          `*Tanggal Terima:* ${encodeURIComponent(tanggal)}%0A` +
+          `*Harapan Solusi:* ${encodeURIComponent(solusi)}%0A` +
+          `*Detail Keluhan:*%0A${encodeURIComponent(detail)}`;
+
+        const waUrl = `https://wa.me/6287805459144?text=${waText}`;
+
+        confirmTicketId.textContent = ticketId;
+        confirmDetails.innerHTML = `
+          <div><span class="font-semibold text-gray-900">Topik Layanan:</span> ${escapeHtml(activeTopic)}</div>
+          <div><span class="font-semibold text-gray-900">Produk Terkait:</span> ${escapeHtml(produkText)}</div>
+          <div><span class="font-semibold text-gray-900">Bagian Keluhan:</span> ${escapeHtml(activePart)}</div>
+          <div><span class="font-semibold text-gray-900">Nama:</span> ${escapeHtml(nama)}</div>
+          <div><span class="font-semibold text-gray-900">No. WhatsApp:</span> ${escapeHtml(phone)}</div>
+          <div><span class="font-semibold text-gray-900">Tanggal Terima:</span> ${escapeHtml(tanggal)}</div>
+          <div><span class="font-semibold text-gray-900">Harapan Solusi:</span> ${escapeHtml(solusi)}</div>
+          <div><span class="font-semibold text-gray-900">Detail Keluhan:</span> ${escapeHtml(detail)}</div>
+        `;
+
+        confirmWhatsAppBtn.href = waUrl;
+
+        form.classList.add('hidden');
+        confirmation.classList.remove('hidden');
+        window.open(waUrl, '_blank', 'noopener,noreferrer');
+      });
+
+      newComplaintBtn.addEventListener('click', () => {
+        form.reset();
+        selectedProductIds.clear();
+        renderProducts();
+        renderSelectedSummary();
+        formError.classList.add('hidden');
+        confirmation.classList.add('hidden');
+        form.classList.remove('hidden');
+      });
+    })();
 
     // Mobile menu toggle
     const btn = document.getElementById('mobileMenuBtn');

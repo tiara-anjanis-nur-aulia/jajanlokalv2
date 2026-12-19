@@ -215,7 +215,7 @@
     <section class="py-16 lg:py-24 bg-white">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <!-- Section Header -->
-        <div class="text-center max-w-3xl mx-auto mb-12 sm:mb-16">
+        <div class="text-center max-w-3xl mx-auto mb-10 sm:mb-12 lg:mb-14">
           <div class="inline-block text-xs uppercase font-semibold text-brand-orange tracking-widest mb-2">Video Profil</div>
           <h2 class="text-2xl sm:text-3xl lg:text-4xl font-bold text-gray-900 mb-4 font-serif">
             Melihat Lebih Dekat Dapur Jajan Lokal
@@ -226,10 +226,10 @@
         </div>
 
         <!-- Video Player Container -->
-        <div class="max-w-4xl mx-auto">
+        <div class="w-full max-w-6xl mx-auto">
           <div class="relative aspect-video w-full rounded-2xl sm:rounded-3xl overflow-hidden shadow-2xl border border-gray-200 bg-gray-950 group">
-            <video id="profileVideo" class="w-full h-full object-cover" poster="assets/blog-about.jpg" controls preload="metadata">
-              <source src="assets/video-profil.mp4" type="video/mp4">
+            <video id="profileVideo" class="w-full h-full object-contain bg-black" autoplay muted loop playsinline preload="auto">
+              <source src="assets/video-profil.mp4?v=2" type="video/mp4">
               Browser Anda tidak mendukung tag video HTML5.
             </video>
 
@@ -237,22 +237,22 @@
             <div id="videoOverlay" class="absolute inset-0 bg-gradient-to-t from-black/75 via-black/35 to-black/20 flex flex-col items-center justify-center cursor-pointer transition-all duration-300 group-hover:from-black/85" onclick="playProfileVideo()">
               <!-- Glowing Pulse Play Button -->
               <div class="relative flex items-center justify-center">
-                <span class="absolute w-20 h-20 sm:w-24 sm:h-24 rounded-full bg-brand-orange/40 animate-ping"></span>
-                <button type="button" aria-label="Putar Video Profil Dapur Jajan Lokal" class="relative w-16 h-16 sm:w-20 sm:h-20 rounded-full bg-brand-orange text-white flex items-center justify-center shadow-xl shadow-orange-500/50 transform group-hover:scale-110 active:scale-95 transition-transform duration-300">
-                  <svg class="w-7 h-7 sm:w-8 sm:h-8 ml-1 fill-current" viewBox="0 0 24 24">
+                <span class="absolute w-16 h-16 sm:w-24 sm:h-24 lg:w-28 lg:h-28 rounded-full bg-brand-orange/40 animate-ping"></span>
+                <button type="button" aria-label="Putar Video Profil Dapur Jajan Lokal" class="relative w-14 h-14 sm:w-20 sm:h-20 lg:w-24 lg:h-24 rounded-full bg-brand-orange text-white flex items-center justify-center shadow-xl shadow-orange-500/50 transform group-hover:scale-110 active:scale-95 transition-transform duration-300">
+                  <svg class="w-6 h-6 sm:w-8 sm:h-8 lg:w-10 lg:h-10 ml-1 fill-current" viewBox="0 0 24 24">
                     <path d="M8 5v14l11-7z"/>
                   </svg>
                 </button>
               </div>
-              <div class="mt-4 text-center px-4">
-                <p class="text-white text-base sm:text-lg font-semibold tracking-wide drop-shadow-md">Putar Video Profil</p>
-                <p class="text-orange-200 text-xs sm:text-sm font-medium mt-1">Durasi: 02:45 • Kualitas 1080p Full HD</p>
+              <div class="mt-2.5 sm:mt-4 lg:mt-5 text-center px-4">
+                <p class="text-white text-sm sm:text-lg lg:text-xl font-semibold tracking-wide drop-shadow-md">Putar Video Profil</p>
+                <p class="text-orange-200 text-xs sm:text-sm lg:text-base font-medium mt-0.5 sm:mt-1">Durasi: 00:04 • Proses Pembuatan Sosis Solo</p>
               </div>
             </div>
           </div>
 
           <!-- Feature Highlights below Video -->
-          <div class="grid grid-cols-1 sm:grid-cols-3 gap-6 mt-10">
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-5 sm:gap-6 mt-8 sm:mt-10 lg:mt-12">
             <div class="flex items-center gap-4 p-4 rounded-xl bg-orange-50/60 border border-orange-100">
               <div class="w-10 h-10 rounded-lg bg-orange-100 text-brand-orange flex items-center justify-center font-bold text-lg flex-shrink-0">
                 ✨
@@ -429,6 +429,7 @@
       const video = document.getElementById('profileVideo');
       const overlay = document.getElementById('videoOverlay');
       if (video) {
+        video.controls = true;
         video.play().catch(() => {});
         if (overlay) overlay.style.display = 'none';
       }
@@ -438,16 +439,19 @@
     if (videoEl) {
       videoEl.addEventListener('play', () => {
         const overlay = document.getElementById('videoOverlay');
+        videoEl.controls = true;
         if (overlay) overlay.style.display = 'none';
       });
       videoEl.addEventListener('pause', () => {
         const overlay = document.getElementById('videoOverlay');
         if (overlay && videoEl.currentTime < videoEl.duration) {
+          videoEl.controls = false;
           overlay.style.display = 'flex';
         }
       });
       videoEl.addEventListener('ended', () => {
         const overlay = document.getElementById('videoOverlay');
+        videoEl.controls = false;
         if (overlay) overlay.style.display = 'flex';
       });
     }
